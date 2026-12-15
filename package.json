@@ -8,12 +8,28 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "generate:posts": "node scripts/generate-tech-posts.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^6.0.2",
-    "astro": "^6.4.4"
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^6.4.4",
+    "lodash.kebabcase": "^4.1.1",
+    "rehype-callouts": "^2.2.0",
+    "remark-collapse": "^0.1.2",
+    "remark-toc": "^9.0.0",
+    "slugify": "^1.6.9",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@pagefind/default-ui": "^1.6.0",
+    "@shikijs/transformers": "^4.6.1",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/lodash.kebabcase": "^4.1.9",
+    "pagefind": "^1.6.0"
   }
 }

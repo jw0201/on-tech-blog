@@ -1,0 +1,19 @@
+---
+// The old theme linked the archive at /archive/; keep that URL working by
+// sending visitors to the AstroPaper archives page.
+const target = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}archives/`;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>아카이브로 이동합니다</title>
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <p><a href={target}>아카이브로 이동합니다.</a></p>
+  </body>
+</html>
