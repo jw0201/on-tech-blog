@@ -73,11 +73,11 @@ Spring Batch의 도메인은 네 층입니다.
 
 | 테이블 | 내용 |
 | --- | --- |
-| `<strong><code>BATCH_JOB_INSTANCE</code></strong>` | 잡 이름(`JOB_NAME`)과 파라미터 해시(`JOB_KEY`) |
-| `<strong><code>BATCH_JOB_EXECUTION</code></strong>` | 실행 시도별 `STATUS`, `EXIT_CODE`, 시작·종료 시각 |
-| `<strong><code>BATCH_JOB_EXECUTION_PARAMS</code></strong>` | 실행에 쓰인 파라미터와 식별 여부(`IDENTIFYING`) |
-| `<strong><code>BATCH_STEP_EXECUTION</code></strong>` | 스텝별 `READ_COUNT`, `WRITE_COUNT`, `COMMIT_COUNT`, `ROLLBACK_COUNT`, `FILTER_COUNT`, `*_SKIP_COUNT` |
-| `<strong><code>BATCH_JOB_EXECUTION_CONTEXT</code></strong> / `<strong><code>BATCH_STEP_EXECUTION_CONTEXT</code></strong>` | 재시작용 직렬화 상태(어디까지 읽었는지 등) |
+| <strong><code>BATCH_JOB_INSTANCE</code></strong> | 잡 이름(`JOB_NAME`)과 파라미터 해시(`JOB_KEY`) |
+| <strong><code>BATCH_JOB_EXECUTION</code></strong> | 실행 시도별 `STATUS`, `EXIT_CODE`, 시작·종료 시각 |
+| <strong><code>BATCH_JOB_EXECUTION_PARAMS</code></strong> | 실행에 쓰인 파라미터와 식별 여부(`IDENTIFYING`) |
+| <strong><code>BATCH_STEP_EXECUTION</code></strong> | 스텝별 `READ_COUNT`, `WRITE_COUNT`, `COMMIT_COUNT`, `ROLLBACK_COUNT`, `FILTER_COUNT`, `*_SKIP_COUNT` |
+| <strong><code>BATCH_JOB_EXECUTION_CONTEXT</code></strong> / <strong><code>BATCH_STEP_EXECUTION_CONTEXT</code></strong> | 재시작용 직렬화 상태(어디까지 읽었는지 등) |
 
 운영에서 자주 쓰는 조회는 대략 이렇습니다.
 
