@@ -264,7 +264,65 @@ public class SettlementReaderConfig {
 }
 ```
 
-`JdbcPagingItemReader`는 `open()` 호출 사이에서는 스레드 안전하지만, 상태를 저장하기 때문에 <strong>멀티스레드 스텝에서 쓰려면 <code>saveState=false</code></strong> 로 두어야 합니다(그 대신 재시작은 포기합니다). 커서 기반 `JdbcCursorItemReader`는 `ResultSet`과 커넥션을 들고 있으므로 스레드 공유가 더 위험합니다.
+`JdbcPagingItemReader`는 `open()` 호출 사이에서는 스레드 안전하지만, 상태를 저장하기 때문에 <strong>멀티스레드 스텝에서 쓰려면 <code>saveState=false</code></strong> 로 두어야 합니다(그 대신 재시작은 포기합니다). 커서 기반 `JdbcCursorItemReader`는 `ResultSet`과 커넥션을 들고 있으므로 스레드 공유가 더 위험합니다. JPA 엔티티를 그대로 읽어야 하면 `JpaPagingItemReader`를 쓰는데, 페이지를 읽을 때마다 영속성 컨텍스트를 flush·clear하므로 엔티티는 준영속 상태가 됩니다. 변경을 저장하려면 `merge`를 명시해야 합니다.
+
+### 입력이 파일일 때
+
+외부에서 받은 CSV를 적재하는 잡이라면 `FlatFileItemReader`를 앞에 둡니다. 이때 파싱 실패는 **원본 데이터의 문제**이므로 재시도가 아니라 스킵 대상입니다.
+
+```java
+@Bean
+@StepScope
+public FlatFileItemReader<PaymentRow> paymentCsvReader(
+        @Value("#{jobParameters['sourceFile']}") String sourceFile) {
+
+    DelimitedLineTokenizer tokenizer = new DelimitedLineTokenizer();
+    tokenizer.setNames("id", "merchant_id", "amount", "approved_at");
+
+    return new FlatFileItemReaderBuilder<PaymentRow>()
+            .name("paymentCsvReader")
+            .resource(new FileSystemResource(sourceFile))
+            .encoding("UTF-8")
+            .linesToSkip(1)                       // 헤더
+            .lineTokenizer(tokenizer)
+            // 레코드처럼 setter가 없는 타입은 BeanWrapperFieldSetMapper 대신 람다로 직접 맵핑합니다.
+            .fieldSetMapper(fieldSet -> new PaymentRow(
+                    Long.parseLong(fieldSet.readString("id")),
+                    Long.parseLong(fieldSet.readString("merchant_id")),
+                    new BigDecimal(fieldSet.readString("amount")),
+                    LocalDateTime.parse(fieldSet.readString("approved_at"))))
+            .build();
+}
+
+// 스텝 쪽에서는 FlatFileParseException을 스킵 대상으로 지정합니다.
+// .faultTolerant().skip(FlatFileParseException.class).skipLimit(50)
+```
+
+`FlatFileItemReader`는 `saveState`가 켜져 있으면 재시작 시 마지막으로 읽은 줄부터 이어 읽습니다. 원본 파일이 교체되었는데 같은 인스턴스를 재시작하면 엉뚱한 줄부터 읽게 되므로, **파일 파라미터는 식별 파라미터로 두고 파일 내용의 변경을 감지(체크섬·행 수)하는 검증 스텝**을 앞에 두는 편이 안전합니다.
+
+### `@StepScope`와 `@JobScope`
+
+`@StepScope` 빈은 스텝이 시작될 때 생성되므로 `jobParameters`, `stepExecutionContext`를 주입할 수 있습니다. 리더·라이터·프로세서 중 상태를 가진 컴포넌트는 이 범위로 두는 것이 기본입니다.
+
+`@JobScope`는 잡 실행 단위로 한 번 생성됩니다. 스텝 정의 자체를 잡 범위로 두면 **청크 크기처럼 잡 파라미터로 바뀌는 스텝 설정**을 표현할 수 있습니다.
+
+```java
+@Bean
+@JobScope
+public Step settleStep(JobRepository jobRepository,
+                       PlatformTransactionManager transactionManager,
+                       @Value("#{jobParameters['chunkSize']}") int chunkSize,
+                       ItemReader<PaymentRow> settlementReader,
+                       ItemWriter<SettlementLine> settlementWriter) {
+    return new StepBuilder("settleStep", jobRepository)
+            .<PaymentRow, SettlementLine>chunk(chunkSize, transactionManager)
+            .reader(settlementReader)
+            .writer(settlementWriter)
+            .build();
+}
+```
+
+주의할 점은 잡 범위 프록시를 다른 일반 빈에 주입하면 프록시가 그대로 전달된다는 것입니다. 스텝을 잡 범위로 쓸 때는 스텝을 직접 참조하는 잡 빈에서만 쓰고, 스텝 내부 컴포넌트는 다시 `@StepScope`로 두는 구성을 권합니다.
 
 ### 프로세서와 라이터
 
@@ -321,8 +379,9 @@ public ItemWriter<SettlementLine> settlementWriter(DataSource dataSource) {
 public FlatFileItemWriter<SettlementLine> settlementCsvWriter(
         @Value("#{jobParameters['targetDate']}") String targetDate) {
 
-    BeanWrapperFieldExtractor<SettlementLine> extractor = new BeanWrapperFieldExtractor<>();
-    extractor.setNames(new String[]{"paymentId", "merchantId", "amount", "fee", "settledAt"});
+    // 레코드는 getter가 없으므로 필드 추출기를 람다로 지정합니다.
+    FieldExtractor<SettlementLine> extractor = item -> new Object[]{
+            item.paymentId(), item.merchantId(), item.amount(), item.fee(), item.settledAt()};
 
     DelimitedLineAggregator<SettlementLine> aggregator = new DelimitedLineAggregator<>();
     aggregator.setDelimiter(",");
