@@ -63,12 +63,16 @@ import java.util.List;
 import java.util.Map;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import reactor.core.publisher.Mono;
 import reactor.kafka.receiver.KafkaReceiver;
 import reactor.kafka.receiver.ReceiverOptions;
 import reactor.kafka.receiver.ReceiverRecord;
 
 public final class AgentEventConsumer {
+
+    private static final Logger log = LoggerFactory.getLogger(AgentEventConsumer.class);
 
     public static void main(String[] args) {
         ReceiverOptions<String, String> options = ReceiverOptions.<String, String>create(Map.of(
@@ -125,6 +129,7 @@ if (inserted == 0) {
 `retryWhen`을 파이프라인 끝에 한 번 걸면 편해 보이지만, 그 위치가 의미를 바꿉니다. 수신 스트림 전체에 걸면 **receive Flux가 재구독되고 컨슈머가 재생성되며 리밸런스가 발생**합니다. 실패한 레코드부터 다시 읽는 것은 맞지만, 그 대가로 처리 중이던 다른 레코드와 커밋 타이밍이 함께 흔들립니다. 이 방식은 "스트림이 통째로 죽었을 때 재기동"에 쓰고, **레코드 하나의 실패는 레코드 안에서 끝내는 편**이 예측 가능합니다.
 
 ```java
+// 앞의 handleAndAck을 교체합니다. RateLimitException·TransientException은 직접 정의한 타입입니다.
 private static Mono<Void> handleAndAck(ReceiverRecord<String, String> record) {
     return process(record.value())
             .retryWhen(Retry.backoff(4, Duration.ofMillis(300))
