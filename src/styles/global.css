@@ -19,6 +19,11 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  /* Korean text should wrap between words, not inside a word. */
+  :where(body) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
 }
 
 @utility max-w-app {
