@@ -3,7 +3,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://jw0201.github.io",
-    title: "온의 기술 노트",
+    title: "J의 기술 노트",
     description:
       "AI 에이전트, 백엔드, 배포와 운영까지. 오늘의 기술을 내일 써먹게 정리하는 기술 블로그입니다.",
     author: "김종민",

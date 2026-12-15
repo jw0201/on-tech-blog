@@ -1,4 +1,4 @@
-# 온의 기술 노트
+# J의 기술 노트
 
 [AstroPaper](https://github.com/satnaing/astro-paper) 테마로 만든 기술 블로그입니다. 글은
 `src/content/posts`의 Markdown 파일로 관리하고, GitHub Pages 워크플로로 배포합니다.
