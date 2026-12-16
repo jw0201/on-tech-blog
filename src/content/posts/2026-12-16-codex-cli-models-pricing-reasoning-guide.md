@@ -30,7 +30,7 @@ Codex CLI에서 모델을 고르는 일은 생각보다 어렵습니다. `/model
 | <code>rust-v0.177.1</code> | 2026-12-11 | – |
 | <code>rust-v0.177.3</code> | 2026-12-11 | GPT-6.3 Astra가 번들 카탈로그 기본값이 되고 Bedrock·Vertex AI에서도 사용 가능, 미지원 조합(Persistent·Fast) 숨김 |
 | <code>rust-v0.177.4</code> | 2026-12-12 | 릴리스 노트 본문 없음(패치) |
-| <code>rust-v0.178.0</code> | 2026-12-15 | 저장된 기본 모델이 없으면 GPT-6.3 Astra로 시작, `/goal`·`/persistent`·`Tab` 조향, <code>/status</code> 월 지출 표시(한도의 70%·85% 경고), <code>codex exec --json</code> 확장 |
+| <code>rust-v0.178.0</code> | 2026-12-15 | 저장된 기본 모델이 없으면 GPT-6.3 Astra로 시작, `/goal`·`/persistent`·`Tab` 조향, <code>/status</code> 월 지출 표시(한도의 70%·85% 경고), `codex exec --json` 확장 |
 
 여기서 실무적으로 중요한 두 가지가 나옵니다.
 
