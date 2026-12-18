@@ -21,6 +21,7 @@ export default {
     editPage: "이 글 고치기",
     previousPost: "이전 글",
     nextPost: "다음 글",
+    comments: "댓글",
   },
   pagination: {
     prev: "이전",

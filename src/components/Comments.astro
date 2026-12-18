@@ -1,0 +1,147 @@
+---
+import { useTranslations } from "@/i18n";
+
+const t = useTranslations(Astro.currentLocale);
+
+// GitHub Discussions (giscus) configuration for jw0201/on-tech-blog.
+// The values are rendered onto the container so the inline script below can
+// build the giscus <script> tag with the current blog theme.
+const giscus = {
+  repo: "jw0201/on-tech-blog",
+  repoId: "R_kgDOSzjDhg",
+  category: "Announcements",
+  categoryId: "DIC_kwDOSzjDhs4DNxvO",
+  mapping: "pathname",
+  strict: "0",
+  reactionsEnabled: "1",
+  emitMetadata: "0",
+  inputPosition: "top",
+  lang: "ko",
+  loading: "lazy",
+};
+---
+
+<section
+  id="comments"
+  class="mt-10"
+  aria-labelledby="comments-title"
+  data-pagefind-ignore
+>
+  <h2 id="comments-title" class="text-accent mb-4 text-xl font-bold">
+    {t.post.comments}
+  </h2>
+  <div
+    class="giscus"
+    data-giscus
+    data-repo={giscus.repo}
+    data-repo-id={giscus.repoId}
+    data-category={giscus.category}
+    data-category-id={giscus.categoryId}
+    data-mapping={giscus.mapping}
+    data-strict={giscus.strict}
+    data-reactions-enabled={giscus.reactionsEnabled}
+    data-emit-metadata={giscus.emitMetadata}
+    data-input-position={giscus.inputPosition}
+    data-lang={giscus.lang}
+    data-loading={giscus.loading}
+  >
+  </div>
+</section>
+
+<script is:inline data-astro-rerun>
+  (function () {
+    var GISCUS_ORIGIN = "https://giscus.app";
+    var WIDGET_ATTR_MAP = {
+      repo: "data-repo",
+      repoId: "data-repo-id",
+      category: "data-category",
+      categoryId: "data-category-id",
+      mapping: "data-mapping",
+      strict: "data-strict",
+      reactionsEnabled: "data-reactions-enabled",
+      emitMetadata: "data-emit-metadata",
+      inputPosition: "data-input-position",
+      lang: "data-lang",
+      loading: "data-loading",
+    };
+
+    // giscus ships "light" and "dark" themes that match the blog's
+    // data-theme values (see Layout.astro / scripts/theme.ts).
+    function currentTheme() {
+      return document.documentElement.getAttribute("data-theme") === "dark"
+        ? "dark"
+        : "light";
+    }
+
+    function sendTheme() {
+      var iframe = document.querySelector("iframe.giscus-frame");
+      if (!iframe || !iframe.contentWindow) return;
+      iframe.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: currentTheme() } } },
+        GISCUS_ORIGIN
+      );
+    }
+
+    function mountGiscus() {
+      var container = document.querySelector("[data-giscus]");
+      if (!container || container.dataset.giscusMounted === "true") return;
+
+      container.dataset.giscusMounted = "true";
+      container.innerHTML = "";
+
+      var theme = currentTheme();
+      // Remember the theme the widget was booted with so a "ready" message
+      // can re-apply the theme if it was toggled before giscus came up.
+      container.dataset.giscusTheme = theme;
+
+      var script = document.createElement("script");
+      script.src = GISCUS_ORIGIN + "/client.js";
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.setAttribute("data-theme", theme);
+
+      for (var key in WIDGET_ATTR_MAP) {
+        script.setAttribute(WIDGET_ATTR_MAP[key], container.dataset[key] || "");
+      }
+
+      container.appendChild(script);
+    }
+
+    // (Re)mount the widget for the current post. The inline script is marked
+    // data-astro-rerun, so this runs both on the first load and after every
+    // View Transition navigation.
+    mountGiscus();
+
+    if (!window.__giscusThemeSyncBound) {
+      window.__giscusThemeSyncBound = true;
+
+      // Theme toggle button, OS color-scheme changes and post-navigation
+      // theme restore all end up updating data-theme on <html>.
+      new MutationObserver(function () {
+        sendTheme();
+      }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+
+      // giscus reports its height once its iframe is ready. If the blog theme
+      // changed after the iframe booted (e.g. while it was still loading),
+      // push the current theme again.
+      window.addEventListener("message", function (event) {
+        if (event.origin !== GISCUS_ORIGIN) return;
+        var data = event.data;
+        if (!data || !data.giscus) return;
+        if (typeof data.giscus.resizeHeight !== "number") return;
+
+        var container = document.querySelector("[data-giscus]");
+        if (!container) return;
+
+        var theme = currentTheme();
+        if (container.dataset.giscusTheme === theme) return;
+
+        container.dataset.giscusTheme = theme;
+        sendTheme();
+      });
+    }
+  })();
+</script>
