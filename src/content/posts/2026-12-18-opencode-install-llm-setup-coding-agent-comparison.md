@@ -381,7 +381,7 @@ OpenCode는 도구는 무료지만 모델 비용은 경로에 따라 다릅니�
 | --- | --- | --- |
 | 직접 BYOK | 각 사 단가 | API 키를 직접 관리. 프라이버시·청구는 그 회사 조건 |
 | 로컬 모델 | 0원 | 하드웨어 비용만. 64k 안팎 컨텍스트 권장 |
-| 무료 모델(OpenCode Console 경유) | 0원, 기간 한정 | 로테이션되는 모델들. `opencode/<model>-free` 형태. OpenCode 클라이언트에서만 동작. 일부는 지역 제한·자체 일일 한도·데이터 보존 조건이 다름. `OPENCODE_DISABLE_FREE_MODELS=1`로 숨김 |
+| 무료 모델(OpenCode Console 경유) | 0원, 기간 한정 | 문서 정의는 `opencode`·`opencode-go` 프로바이더에서 입력 가격이 0인 모델. 로테이션되며 이름에 Free가 붙는 경우가 많음. OpenCode 클라이언트에서만 동작. 일부는 지역 제한·자체 일일 한도·데이터 보존 조건이 다름. `OPENCODE_DISABLE_FREE_MODELS=1`로 숨김 |
 | OpenCode Console 종량제 | 모델별 입력·출력 단가 | 예: Claude Sonnet 5.5 입력 $2·출력 $10, Claude Opus 5.5 $4/$20, GPT-6.1 Sol $2/$10, Gemini 3.8 Flash $1.50/$7.50, GLM-5.3 60% 할인 $0.56/$1.76, DeepSeek V4.1 Flash 1214 60% 할인 $0.12/$0.48 (1M 토큰당, 2026-12-18 기준). 기본은 제로 리텐션(예외 있음), 학습 사용 여부·리전 선택 가능 |
 | OpenCode Go | 월 $10 | 오픈 웨이트 모델 위주 31종. 5시간·주간·월간 공유 한도. 한도에 닿으면 무료 모델은 계속 사용 가능 |
 | OpenCode Go Plus | 월 $40 | 같은 모델, 더 높은 한도와 적은 중단 |
