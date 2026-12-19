@@ -1,6 +1,7 @@
 ---
 import Layout from "./Layout.astro";
 import config from "@/config";
+import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 
 type Props = {
   title?: string;
@@ -16,24 +17,46 @@ const { site } = config;
 const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime } =
   Astro.props;
 
+// Match the canonical URL that Layout.astro emits when no explicit one is given,
+// so the JSON-LD `mainEntityOfPage` points at the same page.
+const pageURL =
+  canonicalURL ?? new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+
+// Same resolution as Layout.astro: fall back to the site default OG image.
+const imageURL = new URL(
+  ogImage ?? resolveDefaultOgImagePath(config),
+  Astro.site ?? Astro.url
+).href;
+
+const dateModified = modDatetime ?? pubDatetime;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title ?? site.title,
-  image: ogImage,
+  description: description ?? site.description,
+  image: imageURL,
+  mainEntityOfPage: { "@type": "WebPage", "@id": pageURL },
   ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
-  ...(modDatetime && { dateModified: modDatetime.toISOString() }),
+  ...(dateModified && { dateModified: dateModified.toISOString() }),
   author: [
     {
       "@type": "Person",
       name: site.author,
       ...(site.profile && { url: site.profile }),
+      jobTitle: "Senior Backend & Security Engineer",
+      sameAs: ["https://github.com/jw0201"],
     },
   ],
+  publisher: {
+    "@type": "Person",
+    name: site.author,
+    url: site.profile ?? "https://jw0201.github.io/on-tech-blog/",
+  },
 };
 ---
 
-<Layout {title} {description} {ogImage} {canonicalURL}>
+<Layout {title} {description} {ogImage} canonicalURL={pageURL}>
   <Fragment slot="head">
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />
