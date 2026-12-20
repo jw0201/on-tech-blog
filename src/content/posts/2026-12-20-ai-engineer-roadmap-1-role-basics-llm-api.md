@@ -34,9 +34,9 @@ AI Engineer는 OpenAI·Anthropic·Google 등이 이미 학습해 둔 파운데�
 ### 이 시리즈의 지도
 
 - <strong>1부(이 글)</strong>: 역할 정의, 기초 체력, LLM API, 프롬프트 설계와 구조화 출력
-- <strong>2부(12월 20일 16:32)</strong>: RAG – 임베딩, 청크, 벡터DB, 검색 품질(Reranking·GraphRAG). 지금은 "검색한 문서를 근거로 답하는 방식"만 기억하면 됩니다.
-- <strong>3부(19:23)</strong>: AI 에이전트 – 도구 호출(Tool Calling), 메모리, MCP 실전
-- <strong>4부(23:11)</strong>: 평가(Evals), 트레이싱, 가드레일, 비용 최적화와 포트폴리오
+- <strong>2부</strong>: RAG – 임베딩, 청크, 벡터DB, 검색 품질(Reranking·GraphRAG). 지금은 "검색한 문서를 근거로 답하는 방식"만 기억하면 됩니다.
+- <strong>3부</strong>: AI 에이전트 – 도구 호출(Tool Calling), 메모리, MCP 실전
+- <strong>4부</strong>: 평가(Evals), 트레이싱, 가드레일, 비용 최적화와 포트폴리오
 
 ## 2. 기초 체력은 무엇인가요?
 
@@ -203,7 +203,7 @@ Python을 먼저 권합니다. 평가·데이터·에이전트 프레임워크�
 
 ### 다음 편 예고
 
-2부(12월 20일 16:32)는 <strong>RAG·임베딩·벡터DB·검색 품질 개선</strong>입니다. 임베딩(문장을 숫자 벡터로 바꿔 의미의 가까움을 재는 것)의 원리, 청크 나누기, 벡터DB 선택, 하이브리드 검색과 리랭킹(Reranking), GraphRAG까지 다룹니다.
+2부는 <strong>RAG·임베딩·벡터DB·검색 품질 개선</strong>입니다. 임베딩(문장을 숫자 벡터로 바꿔 의미의 가까움을 재는 것)의 원리, 청크 나누기, 벡터DB 선택, 하이브리드 검색과 리랭킹(Reranking), GraphRAG까지 다룹니다.
 
 ## 정리
 
