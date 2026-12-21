@@ -54,6 +54,11 @@ OpenCode는 터미널, 데스크톱 앱, 웹 앱, 휴대폰에서 쓰는 <strong
 
 ### 아키텍처: 무엇이 어디에서 도나
 
+<figure>
+  <img src="/on-tech-blog/images/opencode/architecture-overview.png" alt="OpenCode V2 아키텍처: 127.0.0.1:49374의 로컬 백그라운드 서버를 터미널 TUI, 미니 TUI, 에디터 ACP, 데스크톱 앱, 웹 UI, 모바일 앱, SDK가 공유하는 구조" width="1600" height="900" loading="lazy" decoding="async" />
+  <figcaption>OpenCode V2 아키텍처 — 터미널·데스크톱·웹·모바일·에디터·SDK가 127.0.0.1:49374의 로컬 백그라운드 서버 하나를 공유합니다. (opencode.ai/docs 기준 직접 제작)</figcaption>
+</figure>
+
 | 구성 요소 | 패키지 | 역할 |
 | --- | --- | --- |
 | 코어 런타임 | `@opencode/core` | 세션, 실행 스케줄러, 도구, 권한, 이벤트 버스, 플러그인. Effect 기반 |
@@ -138,6 +143,11 @@ Windows에서 헷갈리는 지점을 몇 가지 짚습니다.
 
 ### 설치 후 확인과 관리
 
+<figure>
+  <img src="/on-tech-blog/images/opencode/install-verify-terminal.png" alt="macOS와 Windows에서 OpenCode를 설치한 뒤 opencode --version(v2.6.4), opencode service status(http://127.0.0.1:49374), opencode debug paths로 확인하는 터미널 화면" width="1600" height="900" loading="lazy" decoding="async" />
+  <figcaption>설치 후 확인 — macOS·Windows 모두 <code>opencode --version</code>(v2.6.4), <code>opencode service status</code>(기본 주소 http://127.0.0.1:49374), <code>opencode debug paths</code>로 버전·서버 주소·경로를 확인합니다. (2026-12-18 기준 직접 제작)</figcaption>
+</figure>
+
 | 목적 | 명령 |
 | --- | --- |
 | 첫 실행 | 프로젝트 폴더에서 `opencode` |
@@ -173,6 +183,11 @@ TUI에서 `opencode`를 켜고 `/connect`를 실행하면 프로바이더 목록
 /connect
 /models
 ```
+
+<figure>
+  <img src="/on-tech-blog/images/opencode/llm-connect-command-palette.webp" alt="OpenCode TUI 명령 팔레트에서 /connect, /models 등 슬래시 명령을 고르는 화면" width="800" height="500" loading="lazy" decoding="async" />
+  <figcaption>TUI 명령 팔레트에서 <code>/connect</code>로 프로바이더를 연결하고 <code>/models</code>로 모델을 고릅니다. 출처: opencode.ai/terminal 공식 화면</figcaption>
+</figure>
 
 같은 일을 CLI에서도 합니다.
 
@@ -397,6 +412,11 @@ Go 구독은 OpenCode 말고도 Claude Code, Codex, Hermes, Pi 같은 다른 코
 
 ## 4. 핵심 사용법과 실전 워크플로우
 
+<figure>
+  <img src="/on-tech-blog/images/opencode/tui-hero-terminal-landscape.webp" alt="OpenCode TUI 실행 화면: 입력창에 현재 에이전트 Build와 모델이 표시되고 아래에 단축키 안내가 보이는 시작 화면" width="1280" height="800" loading="lazy" decoding="async" />
+  <figcaption>OpenCode TUI 실행 화면 — 입력창 아래에서 현재 에이전트(<code>Build</code>)와 모델을 확인하고, <code>Shift+Tab</code>으로 에이전트를, <code>Ctrl+P</code>로 명령 팔레트를 엽니다. 출처: opencode.ai/terminal 공식 화면</figcaption>
+</figure>
+
 ### 4.1 첫 세션: `/init`과 `AGENTS.md`
 
 프로젝트 폴더에서 `opencode`를 켜고 `/init`을 실행하면 모델이 저장소를 살펴 <strong><code>AGENTS.md</code></strong>를 만들거나 갱신합니다. V2 문서의 TUI 페이지에는 `/init`이 따로 보이지 않지만, 현재 소스(`packages/core/src/plugin/command.ts`)에는 "guided AGENTS.md setup" 내장 명령으로 남아 있습니다. 프롬프트는 매니페스트·빌드/CI/린트 설정·기존 지침 파일(`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, `.cursorrules`, `.github/copilot-instructions.md`)을 먼저 읽고, "에이전트가 도움 없이 놓쳤을 법한 것"만 짧게 적으라고 지시합니다.
@@ -570,6 +590,11 @@ Code Mode의 JavaScript는 파일 시스템·import·타이머가 없는 제한 
 ### 4.7 권한과 승인
 
 V2의 권한은 순서 있는 규칙 목록입니다. 각 규칙은 `action`(도구/동작), `resource`(경로·명령·URL·질의·스킬 ID·에이전트 ID), `effect`(`allow`·`ask`·`deny`) 세 문자열입니다. <strong>마지막 일치 규칙이 이기므로</strong> 넓은 규칙을 먼저, 예외를 뒤에 둡니다. 일치하는 규칙이 없으면 `ask`입니다.
+
+<figure>
+  <img src="/on-tech-blog/images/opencode/permissions-diff-approval.webp" alt="코드 변경 diff와 함께 Permission required 안내와 Allow once, Always allow, Reject 선택지가 표시된 OpenCode 승인 화면" width="800" height="500" loading="lazy" decoding="async" />
+  <figcaption>편집 diff와 실행 승인 화면 — 셸 명령 실행 전 <code>Permission required</code>와 함께 <code>Allow once</code>·<code>Always allow</code>·<code>Reject</code>를 고릅니다. 출처: opencode.ai/terminal 공식 화면</figcaption>
+</figure>
 
 ```jsonc
 {
