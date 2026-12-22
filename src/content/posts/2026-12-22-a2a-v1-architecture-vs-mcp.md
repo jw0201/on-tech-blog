@@ -1,7 +1,7 @@
 ---
 title: "[A2A와 2027 에이전트 전환 1/5] A2A(Agent2Agent)란? v1.0 핵심 구조와 MCP와의 결정적 차이"
 description: "2026년 12월 기준 Linux Foundation A2A v1.0의 핵심 구성 요소(Agent Card·Task·Message·Artifact)와 위임·콜백 흐름을 정리하고, MCP와의 역할 차이를 실무 기준으로 비교합니다."
-pubDate: 2026-12-22
+pubDate: 2026-12-22T15:09:00+09:00
 tags: ["AI", "Agent", "A2A", "MCP", "Architecture"]
 draft: false
 ---

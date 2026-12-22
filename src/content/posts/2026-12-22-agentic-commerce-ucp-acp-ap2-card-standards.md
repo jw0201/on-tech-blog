@@ -1,7 +1,7 @@
 ---
 title: "[A2A와 2027 에이전트 전환 3/5] AI가 대신 주문하고 결제한다: UCP·ACP·AP2·카드사 표준 총정리"
 description: "2026년 12월 기준 Google UCP, OpenAI·Stripe ACP, FIDO Alliance AP2, Visa TAP, Mastercard Agent Pay, x402가 에이전트 커머스·결제에서 각각 어느 층을 맡는지, 실제 결제 흐름과 분쟁 증빙은 어떻게 설계하는지 정리합니다."
-pubDate: 2026-12-22
+pubDate: 2026-12-22T19:26:00+09:00
 tags: ["AI", "Agent", "A2A", "Commerce", "Payment", "Security"]
 draft: false
 ---
